@@ -1,0 +1,116 @@
+{
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Design homepage",
+      "description": "Include hero section with modern UI",
+      "column": "in-progress",
+      "order": 1
+    },
+    {
+      "id": "2",
+      "title": "Setup API backend",
+      "description": "Configure json-server and endpoints",
+      "column": "backlog",
+      "order": 1
+    },
+    {
+      "id": "3",
+      "title": "Implement drag and drop",
+      "description": "Add smooth drag animations for tasks",
+      "column": "backlog",
+      "order": 2
+    },
+    {
+      "id": "4",
+      "title": "Add search functionality",
+      "description": "Search tasks by title or description",
+      "column": "backlog",
+      "order": 3
+    },
+    {
+      "id": "5",
+      "title": "Style kanban board",
+      "description": "Apply Material UI components",
+      "column": "review",
+      "order": 1
+    },
+    {
+      "id": "6",
+      "title": "Write documentation",
+      "description": "Create comprehensive README",
+      "column": "review",
+      "order": 2
+    },
+    {
+      "id": "7",
+      "title": "Setup project structure",
+      "description": "Initialize Next.js with TypeScript",
+      "column": "review",
+      "order": 3
+    },
+    {
+      "id": "8",
+      "title": "Implement infinite scroll",
+      "description": "Add progressive loading for tasks",
+      "column": "done",
+      "order": 1
+    },
+    {
+      "id": "9",
+      "title": "Add user authentication",
+      "description": "Implement login and register functionality",
+      "column": "backlog",
+      "order": 4
+    },
+    {
+      "id": "10",
+      "title": "Create task filter",
+      "description": "Filter tasks by status and priority",
+      "column": "backlog",
+      "order": 5
+    },
+    {
+      "id": "11",
+      "title": "Setup database",
+      "description": "Configure PostgreSQL with migrations",
+      "column": "backlog",
+      "order": 6
+    },
+    {
+      "id": "12",
+      "title": "Build task modal",
+      "description": "Create dialog for task creation and editing",
+      "column": "in-progress",
+      "order": 2
+    },
+    {
+      "id": "13",
+      "title": "Add due dates",
+      "description": "Implement date picker for task deadlines",
+      "column": "in-progress",
+      "order": 3
+    },
+    {
+      "id": "16",
+      "title": "Add dark mode",
+      "description": "Implement theme switcher with localStorage",
+      "column": "done",
+      "order": 2
+    },
+    {
+      "id": "17",
+      "title": "Deploy to production",
+      "description": "Setup CI/CD pipeline with Vercel",
+      "column": "done",
+      "order": 3
+    },
+    {
+      "id": "18",
+      "title": "Add task comments",
+      "description": "Enable discussion on tasks",
+      "column": "done",
+      "order": 4
+    }
+  ]
+}

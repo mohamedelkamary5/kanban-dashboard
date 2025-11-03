@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>jQuery Dynamic List - Todo List</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      padding: 40px;
+      max-width: 600px;
+      width: 100%;
+    }
+
+    h1 {
+      color: #333;
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 32px;
+      font-weight: 600;
+    }
+
+    .input-container {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    #itemInput {
+      flex: 1;
+      padding: 15px 20px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    #itemInput:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    #addButton {
+      padding: 15px 30px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #addButton:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    #addButton:active {
+      transform: translateY(0);
+    }
+
+    .error-message {
+      background: #ff4757;
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      text-align: center;
+      font-weight: 500;
+      display: none;
+      animation: fadeInOut 2s ease-in-out;
+    }
+
+    @keyframes fadeInOut {
+      0% {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+      50% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-10px);
+      }
+    }
+
+    #itemList {
+      list-style: none;
+      margin-top: 20px;
+    }
+
+    .list-item {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-left: 4px solid #667eea;
+      transition: all 0.3s ease;
+      animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .list-item:hover {
+      background: #e9ecef;
+      transform: translateX(5px);
+    }
+
+    .list-item.fade-out {
+      animation: fadeOut 0.5s ease-out forwards;
+    }
+
+    @keyframes fadeOut {
+      from {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      to {
+        opacity: 0;
+        transform: translateX(100px);
+      }
+    }
+
+    .item-text {
+      flex: 1;
+      font-size: 16px;
+      color: #333;
+      word-break: break-word;
+    }
+
+    .delete-button {
+      background: #ff4757;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-left: 15px;
+    }
+
+    .delete-button:hover {
+      background: #ff3742;
+      transform: scale(1.05);
+    }
+
+    .delete-button:active {
+      transform: scale(0.95);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #999;
+      font-size: 18px;
+      display: none;
+    }
+
+    #itemList:empty + .empty-state {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📝 Dynamic List</h1>
+    
+    <div class="input-container">
+      <input 
+        type="text" 
+        id="itemInput" 
+        placeholder="Enter an item to add..."
+        autocomplete="off"
+      >
+      <button id="addButton">Add Item</button>
+    </div>
+
+    <div class="error-message" id="errorMessage">
+      ⚠️ Please enter an item before adding!
+    </div>
+
+    <ul id="itemList"></ul>
+    <div class="empty-state">Your list is empty. Add some items! 🎉</div>
+  </div>
+
+  <script>
+    $(document).ready(function() {
+      // Handle Add Button Click
+      $('#addButton').on('click', function() {
+        addItem();
+      });
+
+      // Handle Enter Key Press
+      $('#itemInput').on('keypress', function(e) {
+        if (e.which === 13) {
+          addItem();
+        }
+      });
+
+      // Add Item Function
+      function addItem() {
+        const inputValue = $('#itemInput').val().trim();
+
+        // Check if input is empty
+        if (inputValue === '') {
+          showError();
+          return;
+        }
+
+        // Create list item
+        const listItem = $('<li></li>')
+          .addClass('list-item')
+          .append($('<span></span>').addClass('item-text').text(inputValue))
+          .append($('<button></button>').addClass('delete-button').text('Delete'));
+
+        // Add to list
+        $('#itemList').append(listItem);
+
+        // Clear input
+        $('#itemInput').val('').focus();
+
+        // Handle delete button click
+        listItem.find('.delete-button').on('click', function() {
+          deleteItem($(this).closest('.list-item'));
+        });
+      }
+
+      // Show Error Message
+      function showError() {
+        const $errorMsg = $('#errorMessage');
+        
+        $errorMsg.fadeIn(300, function() {
+          setTimeout(function() {
+            $errorMsg.fadeOut(300);
+          }, 1700);
+        });
+      }
+
+      // Delete Item Function
+      function deleteItem($item) {
+        $item.addClass('fade-out');
+        setTimeout(function() {
+          $item.remove();
+        }, 500);
+      }
+
+      // Handle Enter key press
+      $('#itemInput').on('keypress', function(e) {
+        if (e.which === 13) {
+          e.preventDefault();
+          addItem();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+
